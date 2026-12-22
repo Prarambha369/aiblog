@@ -29,7 +29,7 @@ def generate_blog_post(prompt):
         temperature=0.7
     )
 
-    blog_post = response.choices[0].message.content.strip()
+    blog_post = (response.choices[0].message.content or "").strip()
     return blog_post
 
 
