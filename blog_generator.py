@@ -8,9 +8,9 @@ api_key = os.getenv('OPENAI_API_KEY')
 if not api_key:
     raise ValueError("No API key found. Make sure the environment variable 'OPENAI_API_KEY' is set correctly.")
 
-import openai
+from openai import OpenAI
 
-openai.api_key = api_key
+client = OpenAI(api_key=api_key)
 
 
 def generate_blog_post(prompt):
@@ -22,16 +22,14 @@ def generate_blog_post(prompt):
     Returns:
         The generated blog post as a string.
     """
-    response = openai.Completion.create(
+    response = client.chat.completions.create(
         model="gpt-4o-mini",
-        prompt=prompt,
+        messages=[{"role": "user", "content": prompt}],
         max_tokens=1024,
-        n=1,
-        stop=None,
         temperature=0.7
     )
 
-    blog_post = response.choices[0].text.strip()
+    blog_post = (response.choices[0].message.content or "").strip()
     return blog_post
 
 
